@@ -4,10 +4,11 @@ html{-webkit-font-smoothing:antialiased}
 body{background:var(--bg);color:var(--ink);font:13px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:100vh}
 a{color:inherit}
 /* sidebar */
-.side nav a{display:flex;align-items:center;gap:6px;height:20px;text-decoration:none;color:var(--mute);transition:color .15s;position:relative}
+.side nav{display:flex;flex-direction:column;gap:12px}
+.side nav a{display:flex;align-items:center;height:20px;padding-left:12px;text-decoration:none;color:var(--mute);transition:color .15s;position:relative}
 .side nav a:hover{color:var(--ink)}
 .side nav a[aria-current=page]{color:var(--ink)}
-.side nav a[aria-current=page]::before{content:"";position:absolute;left:-12px;width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.side nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--ink)}
 .side small{display:block;margin-top:14px;font-size:11px;line-height:1.4;color:var(--mute)}
 /* column */
 .head{display:flex;gap:0;flex-direction:column}
@@ -44,14 +45,11 @@ a{color:inherit}
 .shell{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 .side{grid-column:1;width:240px;padding:64px 16px 0;align-self:start;position:sticky;top:0}
 main{grid-column:2;min-width:0;border-left:1px solid var(--line);padding:64px 40px 96px}
-.side nav a[aria-current=page]::before{left:-12px}
 :root{--col:560px}
 @media(max-width:880px){
  .shell{display:block;padding:0}
  .side{position:static;padding:20px 20px 0}
- .side nav{display:flex;gap:18px}
- .side nav a{padding-left:0}
- .side nav a[aria-current=page]::before{left:-9px}
+ .side nav{flex-direction:row;gap:18px}
  .side small{display:none}
  main{border:0;padding:32px 20px 72px}
  .tabs{margin:26px -20px 0;padding:14px 20px}
@@ -61,3 +59,6 @@ main{grid-column:2;min-width:0;border-left:1px solid var(--line);padding:64px 40
  .list a{grid-template-columns:56px 1fr auto}
  .thumbs i{width:56px;height:44px}
 }
+
+.logo{display:block;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;color:var(--ink);margin-bottom:32px;letter-spacing:-.01em}
+@media(max-width:880px){.logo{margin-bottom:16px}}
