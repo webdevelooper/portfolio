@@ -43,7 +43,7 @@ a{color:inherit}
 .top{grid-column:1/-1;display:grid;grid-template-columns:240px minmax(0,1fr);height:var(--top);border-bottom:1px solid var(--line)}
 .logo{border-right:1px solid var(--line);display:flex;align-items:center;padding:0 16px;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
 .side{grid-column:1;grid-row:2;width:240px;padding:24px 16px 0;align-self:start;position:sticky;top:0}
-main{grid-column:2;grid-row:2;min-width:0;margin-left:-1px;border-left:1px solid var(--line);padding:48px 40px 96px}
+main{grid-column:2;grid-row:2;min-width:0;margin-left:-1px;border-left:1px solid var(--line);padding:0 40px 96px}
 .row{margin:0 -40px;padding:22px 40px}
 .list{margin:0 -40px}.list a{padding:12px 40px}
 @media(max-width:1200px){.shell{border-left:0;border-right:0}}
@@ -54,7 +54,7 @@ main{grid-column:2;grid-row:2;min-width:0;margin-left:-1px;border-left:1px solid
  .side{position:static;width:auto;padding:16px 20px;border-bottom:1px solid var(--line)}
  .side nav{flex-direction:row;gap:18px}
  .side small{display:none}
- main{border:0;margin-left:0;padding:32px 20px 72px}
+ main{border:0;margin-left:0;padding:0 20px 72px}
   .row,.list{margin:0 -20px}.row{padding:22px 20px}.list a{padding:12px 20px}
 }
 @media(max-width:480px){
@@ -63,5 +63,5 @@ main{grid-column:2;grid-row:2;min-width:0;margin-left:-1px;border-left:1px solid
  .thumbs i{width:56px;height:44px}
 }
 
-.head{margin:0 -40px;padding:0 40px 40px;border-bottom:1px solid var(--line)}
-@media(max-width:880px){.head{margin:0 -20px;padding:0 20px 32px}}
+.head{margin:0 -40px;padding:48px 40px 40px;border-bottom:1px solid var(--line)}
+@media(max-width:880px){.head{margin:0 -20px;padding:32px 20px 32px}}
