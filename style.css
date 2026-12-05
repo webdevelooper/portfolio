@@ -15,7 +15,7 @@ a{color:inherit}
 .head h1{font-size:13px;font-weight:400}
 .head p{color:var(--ink)}
 .meta{margin-top:18px;font-size:11px;color:var(--mute);line-height:1.6}
-.tabs{display:flex;gap:18px;margin:26px -28px 0;padding:14px 28px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:18px;margin:26px -40px 0;padding:14px 40px;border-bottom:1px solid var(--line)}
 .tabs a{text-decoration:none;color:var(--mute)}
 .tabs a.on{color:var(--ink)}
 .tabs .r{margin-left:auto}
@@ -33,7 +33,7 @@ a{color:inherit}
 .list a:hover span:nth-child(2){text-decoration:underline;text-underline-offset:2px}
 
 /* hero headline */
-.head .hero{font-size:clamp(34px,5.4vw,46px);line-height:1.08;font-weight:700;letter-spacing:-.045em;margin-bottom:22px}
+.head .hero{font-size:clamp(34px,5.4vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.045em;margin-bottom:22px}
 .tile{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.22em;vertical-align:-.1em;margin:0 .06em;overflow:hidden;border:1px solid var(--line);background:#fafaf9}
 .tile img,.tile svg{width:62%;height:62%;display:block;object-fit:contain}
 .tile.fill{border:0}
@@ -41,9 +41,9 @@ a{color:inherit}
 .hero-meta .m{display:block;color:var(--mute);margin-top:14px;font-size:11px}
 
 /* layout: everything lives in a 1200px container */
-.shell{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--col)) minmax(0,1fr);min-height:100vh}
-.side{grid-column:1;padding:68px 0 0 12px;align-self:start;position:sticky;top:0}
-main{grid-column:2;min-width:0;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:64px 28px 96px}
+.shell{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{grid-column:1;width:240px;padding:64px 16px 0;align-self:start;position:sticky;top:0}
+main{grid-column:2;min-width:0;border-left:1px solid var(--line);padding:64px 40px 96px}
 .side nav a[aria-current=page]::before{left:-12px}
 :root{--col:560px}
 @media(max-width:880px){
