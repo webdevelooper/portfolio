@@ -43,10 +43,10 @@ main{width:var(--col);margin:0 auto;min-height:100vh;border-left:1px solid var(-
 }
 
 /* hero headline */
-.hero{font-size:46px;line-height:1.08;font-weight:700;letter-spacing:-.045em;margin-bottom:22px}
+.head .hero{font-size:46px;line-height:1.08;font-weight:700;letter-spacing:-.045em;margin-bottom:22px}
 .tile{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.22em;vertical-align:-.1em;margin:0 .06em;overflow:hidden;border:1px solid var(--line);background:#fafaf9}
 .tile img,.tile svg{width:62%;height:62%;display:block;object-fit:contain}
 .tile.fill{border:0}
 .hero-meta{font-size:13px;line-height:1.6}
 .hero-meta .m{display:block;color:var(--mute);margin-top:14px;font-size:11px}
-@media(max-width:900px){.hero{font-size:38px}}
+@media(max-width:900px){.head .hero{font-size:38px}}
