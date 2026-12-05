@@ -1,7 +1,7 @@
 :root{--ink:#111;--mute:rgba(17,17,17,.4);--line:#e9e9e7;--bg:#fff;--col:490px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased}
-body{background:var(--bg);color:var(--ink);font:13px/1.55 "Helvetica Neue",Inter,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
+body{background:var(--bg);color:var(--ink);font:13px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:100vh}
 a{color:inherit}
 /* sidebar */
 .side{position:fixed;top:68px;left:calc(50% - var(--col)/2 - 150px);width:130px}
@@ -41,3 +41,12 @@ main{width:var(--col);margin:0 auto;min-height:100vh;border-left:1px solid var(-
  main{width:auto;border:0;padding:28px 20px 72px}
  .tabs{margin:26px -20px 0;padding:14px 20px}
 }
+
+/* hero headline */
+.hero{font-size:46px;line-height:1.08;font-weight:700;letter-spacing:-.045em;margin-bottom:22px}
+.tile{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.22em;vertical-align:-.1em;margin:0 .06em;overflow:hidden;border:1px solid var(--line);background:#fafaf9}
+.tile img,.tile svg{width:62%;height:62%;display:block;object-fit:contain}
+.tile.fill{border:0}
+.hero-meta{font-size:13px;line-height:1.6}
+.hero-meta .m{display:block;color:var(--mute);margin-top:14px;font-size:11px}
+@media(max-width:900px){.hero{font-size:38px}}
