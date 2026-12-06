@@ -72,3 +72,5 @@ main{grid-column:2;grid-row:2;min-width:0;margin-left:-1px;border-left:1px solid
 .head .lede a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(17,17,17,.35)}
 .head .lede a:hover{text-decoration-color:var(--ink)}
 @media(max-width:880px){.head .name{font-size:28px;line-height:36px}.head .lede,.head .where{font-size:15px}.photo{margin-bottom:28px}}
+.head .where a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(17,17,17,.35)}
+.head .where a:hover{text-decoration-color:var(--ink)}
