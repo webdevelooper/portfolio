@@ -3,8 +3,8 @@
 <title>Home — Otabek Karimov</title><meta name="description" content="Otabek Karimov — product designer based in Łódź, Poland."><link rel="stylesheet" href="style.css"></head>
 <body>
 <div class="shell">
-<header class="top"><a class="logo" href="index.html">otabek.</a></header>
-<aside class="side"><nav>
+<header class="top"><a class="logo" href="index.html">otabek.</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button></header>
+<aside class="side"><nav id="nav">
 <a href="index.html" aria-current="page">Home</a>
 <a href="work.html">Work</a>
 <a href="about.html">About</a>
@@ -23,4 +23,5 @@
 <div class="row"><span>Previously</span><div><p>Freelance product designer at <a href="about.html">Deeep</a>, a fintech product with payouts and data visualisation.</p><p>Before that, product designer at <a href="about.html">First IT Group</a>, UX/UI designer at Comston Technologies, and web designer at Marketing Concept.</p></div></div>
 <div class="row"><span>About</span><p>Product designer with over 4 years of experience across fintech, edtech, entertainment and e-commerce, with 20+ cross-platform projects for B2B and B2C products.</p></div>
 </main>
-</div></body></html>
+</div>
+<script>(function(){var d=document.documentElement,b=document.querySelector(".menu"),n=document.getElementById("nav");function s(o){d.classList.toggle("nav-open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(){s(!d.classList.contains("nav-open"))});document.addEventListener("keydown",function(e){if(e.key==="Escape")s(false)});n.addEventListener("click",function(e){if(e.target.closest("a"))s(false)});matchMedia("(min-width:881px)").addEventListener("change",function(){s(false)})})()</script></body></html>

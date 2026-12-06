@@ -3,8 +3,8 @@
 <title>About — Otabek Karimov</title><meta name="description" content="Otabek Karimov — product designer based in Łódź, Poland."><link rel="stylesheet" href="style.css"></head>
 <body>
 <div class="shell">
-<header class="top"><a class="logo" href="index.html">otabek.</a></header>
-<aside class="side"><nav>
+<header class="top"><a class="logo" href="index.html">otabek.</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button></header>
+<aside class="side"><nav id="nav">
 <a href="index.html">Home</a>
 <a href="work.html">Work</a>
 <a href="about.html" aria-current="page">About</a>
@@ -17,4 +17,5 @@
 <div class="row"><span>Skills</span><div><p>Product design: qualitative and quantitative research, interviews, usability and A/B testing, wireframes, user journeys, conversion optimisation.</p><p>Design systems: Atomic Design, token-based variables, semantic colours, cross-platform guidelines.</p><p>UI and visual design: typography, layout grids, dark and light modes, HIG and Material, motion and micro-interactions.</p><p>Designing with AI, and accessibility (WCAG 2.1+).</p></div></div>
 <div class="row"><span>Tools</span><p>Figma, FigJam, Codex, After Effects, Lottie, Google Analytics, Mixpanel</p></div>
 </main>
-</div></body></html>
+</div>
+<script>(function(){var d=document.documentElement,b=document.querySelector(".menu"),n=document.getElementById("nav");function s(o){d.classList.toggle("nav-open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(){s(!d.classList.contains("nav-open"))});document.addEventListener("keydown",function(e){if(e.key==="Escape")s(false)});n.addEventListener("click",function(e){if(e.target.closest("a"))s(false)});matchMedia("(min-width:881px)").addEventListener("change",function(){s(false)})})()</script></body></html>
