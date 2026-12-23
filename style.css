@@ -1,5 +1,5 @@
-:root{color-scheme:light;--ink:#111;--mute:rgba(17,17,17,.6);--under:rgba(17,17,17,.35);--bg:#fff;--fill:#f1f1ef;--blue:#18a0fb;--top:64px;--pad:0px;--dot:#e2e2e2}
-:root.dark{color-scheme:dark;--ink:#ededec;--mute:rgba(237,237,236,.6);--under:rgba(237,237,236,.35);--bg:#111110;--fill:#1c1c1b;--dot:#282827}
+:root{color-scheme:light;--ink:#111;--mute:rgba(17,17,17,.6);--under:rgba(17,17,17,.35);--bg:#fff;--fill:#f1f1ef;--blue:#18a0fb;--top:64px;--pad:0px}
+:root.dark{color-scheme:dark;--ink:#ededec;--mute:rgba(237,237,236,.6);--under:rgba(237,237,236,.35);--bg:#111110;--fill:#1c1c1b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:15px/24px "Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -32,10 +32,17 @@ main{display:flex;flex-direction:column;min-width:0}
 .side small{display:flex;justify-content:space-between;margin-top:32px;padding-left:12px;font-size:13px;line-height:20px;color:var(--mute)}
 .clock{font-variant-numeric:tabular-nums}
 
-/* dotted shapes on both sides, drawn by pattern.js */
-.dots{position:absolute;top:0;height:100%;pointer-events:none;fill:none;stroke:var(--dot);stroke-width:4;stroke-linecap:round}
-.dots.left{right:100%}
-.dots.right{left:100%}
+/* national ornaments on both sides, placed by ornaments.js: grey at rest, coloured around the cursor */
+.ornaments{position:absolute;top:0;height:100%;overflow:hidden;pointer-events:none}
+.ornaments.left{right:100%}
+.ornaments.right{left:100%}
+.ornament{position:absolute}
+.ornament img{position:absolute;inset:0;width:100%;height:100%}
+.ornament .grey{filter:brightness(0);opacity:.2}
+.dark .ornament .grey{filter:brightness(0) invert(1);opacity:.17}
+.ornament .colour{opacity:0;transition:opacity .35s;-webkit-mask:radial-gradient(circle 150px at var(--x,0) var(--y,0),#000 50%,transparent);mask:radial-gradient(circle 150px at var(--x,0) var(--y,0),#000 50%,transparent)}
+.ornament.near .colour{opacity:1}
+.dark .ornament .colour{filter:brightness(1.25)}
 
 /* hero: the name sits in a Figma-style selection frame, animated by hero.js */
 .home{grid-template-rows:var(--top) auto 1fr}
@@ -107,7 +114,7 @@ main{display:flex;flex-direction:column;min-width:0}
 @media(max-width:880px){
  :root{--top:56px;--pad:20px}
  .shell{display:flex;flex-direction:column;max-width:none}
- .dots{display:none}
+ .ornaments{display:none}
  .top{position:sticky;top:0;z-index:20;display:flex;height:var(--top);background:var(--bg)}
  .logo{padding:0 20px}
  .theme{width:44px;margin:0 0 0 auto;color:var(--ink)}
