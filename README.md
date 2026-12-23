@@ -1,3 +1,3 @@
 # Portfolio
-Minimal static portfolio. No build step: edit the HTML, open `index.html`.
-Content lives in `index.html`, `work.html`, `about.html`, `contact.html`. Styles live in `style.css`.
+Minimal static portfolio, no build step. Pages: `index.html`, `work.html`, `about.html`; the contact footer is repeated on each.
+Styles are in `style.css`, the theme switch in `theme.js`, the mobile menu and clock in `site.js`.

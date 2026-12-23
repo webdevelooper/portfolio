@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Work — Otabek Karimov</title><meta name="description" content="Otabek Karimov — product designer based in Łódź, Poland."><link rel="stylesheet" href="style.css"><script src="theme.js"></script></head>
+<title>Work — Otabek Karimov</title><meta name="description" content="Otabek Karimov — product designer based in Łódź, Poland."><link rel="stylesheet" href="style.css"><script src="theme.js"></script><script src="site.js" defer></script></head>
 <body>
 <div class="shell">
 <header class="top"><a class="logo" href="index.html">otabek.</a><button class="theme" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.75"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg></button><button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button></header>
@@ -8,13 +8,28 @@
 <a href="index.html">Home</a>
 <a href="work.html" aria-current="page">Work</a>
 <a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-</nav><small>Product designer.<br>Łódź, Poland.</small></aside>
+<a href="#contact">Contact</a>
+</nav><small>Łódź, Poland<time class="clock"></time></small></aside>
 <main>
-<div class="list">
-<a href="#"><span>Fintech</span><span>SendNOW</span><span>Product design</span></a>
-<a href="#"><span>Fintech</span><span>Rebates program</span><span>Product design</span></a>
-<a href="#"><span>AI</span><span>Aqua Voice design system</span><span>Design systems</span></a></div>
+<h1 class="sr">Work</h1>
+<section class="cards">
+<a class="card" href="https://otabek.framer.ai/sendnow">
+<div class="cap"><h2>SendNOW</h2><span>Fintech</span><p>Redesigned the money transfer flow of a cross-platform payments app and built its design system.</p></div>
+<div class="shot"><img src="img/sendnow.jpg" alt="SendNOW project cover"></div>
+</a>
+<a class="card" href="https://otabek.framer.ai/rebates">
+<div class="cap"><h2>Rebates program</h2><span>Fintech</span><p>A clearer, more transparent cashback experience for retail and PRO traders.</p></div>
+<div class="shot"><img src="img/rebates.jpg" alt="Rebates program project cover" loading="lazy"></div>
+</a>
+<a class="card" href="https://otabek.framer.ai/aqua-voice">
+<div class="cap"><h2>Aqua Voice</h2><span>AI</span><p>A scalable design system with tokens, documented components and WCAG-checked contrast.</p></div>
+<div class="shot"><img src="img/aqua-voice.jpg" alt="Aqua Voice project cover" loading="lazy"></div>
+</a>
+</section>
+<footer class="foot" id="contact">
+<h2>Let’s start creating together</h2>
+<div class="links"><a href="mailto:karimoff250801@gmail.com"><span>Email</span>karimoff250801@gmail.com</a><a href="https://www.linkedin.com/in/01karimov/"><span>LinkedIn</span>01karimov</a><a href="https://t.me/Karimov_FCB"><span>Telegram</span>@Karimov_FCB</a></div>
+</footer>
 </main>
 </div>
-<script>(function(){var d=document.documentElement,b=document.querySelector(".menu"),n=document.getElementById("nav");function s(o){d.classList.toggle("nav-open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(){s(!d.classList.contains("nav-open"))});document.addEventListener("keydown",function(e){if(e.key==="Escape")s(false)});n.addEventListener("click",function(e){if(e.target.closest("a"))s(false)});matchMedia("(min-width:881px)").addEventListener("change",function(){s(false)})})()</script></body></html>
+</body></html>

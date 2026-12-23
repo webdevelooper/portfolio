@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home — Otabek Karimov</title><meta name="description" content="Otabek Karimov — product designer based in Łódź, Poland."><link rel="stylesheet" href="style.css"><script src="theme.js"></script></head>
+<title>Otabek Karimov — Product designer</title><meta name="description" content="Otabek Karimov — product designer based in Łódź, Poland."><link rel="stylesheet" href="style.css"><script src="theme.js"></script><script src="site.js" defer></script></head>
 <body>
 <div class="shell">
 <header class="top"><a class="logo" href="index.html">otabek.</a><button class="theme" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.75"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg></button><button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button></header>
@@ -8,21 +8,34 @@
 <a href="index.html" aria-current="page">Home</a>
 <a href="work.html">Work</a>
 <a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-</nav><small>Product designer.<br>Łódź, Poland.</small></aside>
+<a href="#contact">Contact</a>
+</nav><small>Łódź, Poland<time class="clock"></time></small></aside>
 <main>
 <header class="head">
 <img class="photo" src="photo.jpg" width="64" height="64" alt="Portrait of Otabek Karimov">
 <h1 class="name">Otabek Karimov</h1>
 <p class="where">Product designer · Łódź, Poland<br><a href="mailto:karimoff250801@gmail.com">karimoff250801@gmail.com</a></p>
-<p class="lede">Product designer working across fintech, edtech, entertainment and e-commerce. I currently build fintech products at Aventus Group. Recent work includes the <a href="work.html">SendNOW</a> money transfer app, the <a href="work.html">Rebates program</a> and design systems for Dobreon and <a href="work.html">Aqua Voice</a>. I started as a front-end developer, so I design with implementation in mind: research first, then clear flows, tokens and components that ship.</p>
+<p class="lede">I design fintech products at Aventus Group. I started out writing front-end code, then found Figma and switched sides, so I know what a design takes to build.</p>
 </header>
-<div class="row"><span>Projects</span><div>
-<div class="item"><a class="t" href="work.html">SendNOW</a><div class="d">Turning complexity into simplicity</div><p>Redesigned the money transfer flow of a cross-platform payments app and built its design system.</p><div class="thumbs"><i></i><i></i><i></i></div></div>
-<div class="item"><a class="t" href="work.html">Rebates program</a><div class="d">Making rebates and payouts clear and simple</div><p>A clearer, more transparent cashback experience for retail and PRO traders.</p><div class="thumbs"><i></i><i></i></div></div>
-<div class="item"><a class="t" href="work.html">Aqua Voice</a><div class="d">Design system for an AI voice tool</div><p>A scalable design system with tokens, documented components and WCAG-checked contrast.</p><div class="thumbs"><i></i></div></div></div></div>
-<div class="row"><span>Now</span><p>Product designer at <a href="about.html">Aventus Group</a> since September 2026, building and maintaining fintech products.</p></div>
-<div class="row"><span>Previously</span><p>Product designer at <a href="about.html">Dobreon</a>, SendNOW, deeep and First IT Group, plus earlier roles at Comston and Marketing Concept.</p></div>
+<section class="cards mosaic">
+<a class="card" href="https://otabek.framer.ai/sendnow">
+<div class="cap"><h2>SendNOW</h2><span>Fintech</span><p>Turning complexity into simplicity</p></div>
+<div class="shot"><img src="img/sendnow.jpg" alt="SendNOW project cover"></div>
+</a>
+<a class="card" href="https://otabek.framer.ai/rebates">
+<div class="cap"><h2>Rebates program</h2><span>Fintech</span><p>Making rebates and payouts clear and simple</p></div>
+<div class="shot"><img src="img/rebates.jpg" alt="Rebates program project cover"></div>
+</a>
+<a class="card" href="https://otabek.framer.ai/aqua-voice">
+<div class="cap"><h2>Aqua Voice</h2><span>AI</span><p>Design system for an AI voice tool</p></div>
+<div class="shot"><img src="img/aqua-voice.jpg" alt="Aqua Voice project cover" loading="lazy"></div>
+</a>
+</section>
+<div class="row"><span>Previously</span><p>Dobreon, SendNOW, deeep, First IT Group, Comston and Marketing Concept. <a href="about.html">See my experience</a></p></div>
+<footer class="foot" id="contact">
+<h2>Let’s start creating together</h2>
+<div class="links"><a href="mailto:karimoff250801@gmail.com"><span>Email</span>karimoff250801@gmail.com</a><a href="https://www.linkedin.com/in/01karimov/"><span>LinkedIn</span>01karimov</a><a href="https://t.me/Karimov_FCB"><span>Telegram</span>@Karimov_FCB</a></div>
+</footer>
 </main>
 </div>
-<script>(function(){var d=document.documentElement,b=document.querySelector(".menu"),n=document.getElementById("nav");function s(o){d.classList.toggle("nav-open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(){s(!d.classList.contains("nav-open"))});document.addEventListener("keydown",function(e){if(e.key==="Escape")s(false)});n.addEventListener("click",function(e){if(e.target.closest("a"))s(false)});matchMedia("(min-width:881px)").addEventListener("change",function(){s(false)})})()</script></body></html>
+</body></html>
