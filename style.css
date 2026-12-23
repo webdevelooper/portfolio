@@ -65,6 +65,19 @@ main{display:flex;flex-direction:column;min-width:0;margin-left:-1px;border-left
 .row p{max-width:600px}
 .row p+p{margin-top:16px}
 
+/* experience timeline: oldest first, current role last */
+.timeline{list-style:none}
+.timeline li{position:relative;padding:0 0 28px 36px;color:var(--mute)}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:28px;bottom:4px;width:1px;background:var(--line)}
+.timeline svg{position:absolute;left:0;top:4px;width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.timeline p+h2,.timeline h2+p{margin:0}
+.timeline h2{font-size:15px;line-height:24px;color:var(--ink)}
+.timeline .when{font-variant-numeric:tabular-nums}
+.timeline .current::before{content:"";position:absolute;left:3px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.timeline .current h2{margin:2px 0 4px;font-size:20px;line-height:28px;letter-spacing:-.01em}
+.timeline .current h2+p{color:var(--ink)}
+
 /* contact footer */
 .foot{margin-top:auto}
 .foot h2{padding:72px var(--pad) 40px;font-size:32px;line-height:40px;letter-spacing:-.02em}
