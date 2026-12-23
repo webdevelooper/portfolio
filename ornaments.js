@@ -1,9 +1,10 @@
-// National ornaments in the empty space on both sides of the container.
+// A few small national ornaments, scattered in the empty space beside the container.
 // They are grey dots at rest; the original colours show around the cursor.
 (function () {
-  var KINDS = { star: [140, 138], medal: [108, 162], vine: [72, 212] };
-  var ORDER = ["star", "medal", "vine"]; // from top to bottom, shifted in every column
-  var COLUMN = 148, ROW = 232, FIRST = 92, REACH = 150; // px; REACH matches the circle in .ornament .colour
+  var KINDS = { star: [80, 79], medal: [62, 93], vine: [44, 129] };
+  var ORDER = ["star", "medal", "vine"];
+  var CLEAR = 88, EDGE = 24;      // px kept free next to the container and at the screen edge
+  var SLOT = 640, REACH = 110;    // one ornament per side in every slot; REACH matches the circle in .ornament .colour
   var shell = document.querySelector(".shell"), items = [], last = "", mouse = null, queued = false;
 
   function side(name) {
@@ -21,21 +22,24 @@
     img.alt = "";
     return img;
   }
-  function fill(box, edge, first, gutter, height) {
+  // Looks random, but stays the same on every visit and while resizing.
+  function chance(n) { var v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }
+
+  function fill(box, edge, side, gutter, height) {
     box.replaceChildren();
     box.style.width = gutter + "px";
-    // Columns start at the container and may be cut by the screen edge; every second one drops by half a row.
-    for (var c = 0; FIRST + c * COLUMN < gutter + 20; c++) {
-      for (var r = 0; ; r++) {
-        var y = 120 + r * ROW + ((c + first) % 2) * ROW / 2;
-        if (y + 110 > height) break;
-        var kind = ORDER[(r + c * 2 + first) % ORDER.length], size = KINDS[kind], item = document.createElement("div");
-        item.className = "ornament";
-        item.style.cssText = "width:" + size[0] + "px;height:" + size[1] + "px;top:" + (y - size[1] / 2) + "px;" + edge + ":" + (FIRST + c * COLUMN - size[0] / 2) + "px";
-        item.append(image(kind, "grey"), image(kind, "colour"));
-        box.append(item);
-        items.push(item);
-      }
+    if (gutter < CLEAR + EDGE + 80) return;
+    for (var i = 0; ; i++) {
+      var kind = ORDER[(i + side * 2) % ORDER.length], size = KINDS[kind], seed = i * 2 + side;
+      // The right side starts half a slot lower, so the two sides never line up.
+      var top = 96 + (i + side / 2) * SLOT + chance(seed) * (SLOT / 2 - 140);
+      if (top + size[1] + 40 > height) break;
+      var away = CLEAR + chance(seed + 50) * (gutter - CLEAR - EDGE - size[0]), item = document.createElement("div");
+      item.className = "ornament";
+      item.style.cssText = "width:" + size[0] + "px;height:" + size[1] + "px;top:" + top + "px;" + edge + ":" + away + "px";
+      item.append(image(kind, "grey"), image(kind, "colour"));
+      box.append(item);
+      items.push(item);
     }
   }
   function layout() {

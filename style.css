@@ -40,7 +40,7 @@ main{display:flex;flex-direction:column;min-width:0}
 .ornament img{position:absolute;inset:0;width:100%;height:100%}
 .ornament .grey{filter:brightness(0);opacity:.2}
 .dark .ornament .grey{filter:brightness(0) invert(1);opacity:.17}
-.ornament .colour{opacity:0;transition:opacity .35s;-webkit-mask:radial-gradient(circle 150px at var(--x,0) var(--y,0),#000 50%,transparent);mask:radial-gradient(circle 150px at var(--x,0) var(--y,0),#000 50%,transparent)}
+.ornament .colour{opacity:0;transition:opacity .35s;-webkit-mask:radial-gradient(circle 110px at var(--x,0) var(--y,0),#000 50%,transparent);mask:radial-gradient(circle 110px at var(--x,0) var(--y,0),#000 50%,transparent)}
 .ornament.near .colour{opacity:1}
 .dark .ornament .colour{filter:brightness(1.25)}
 
