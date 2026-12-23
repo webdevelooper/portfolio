@@ -65,7 +65,7 @@ main{display:flex;flex-direction:column;min-width:0;margin-left:-1px;border-left
 .row p{max-width:600px}
 .row p+p{margin-top:16px}
 
-/* experience timeline: oldest first, current role last */
+/* experience timeline: current role first */
 .timeline{list-style:none}
 .timeline li{position:relative;padding:0 0 28px 36px;color:var(--mute)}
 .timeline li:last-child{padding-bottom:0}
@@ -114,5 +114,5 @@ main{display:flex;flex-direction:column;min-width:0;margin-left:-1px;border-left
  .links{grid-template-columns:1fr}
  .links a+a{border-left:0;border-top:1px solid var(--line);padding-left:var(--pad)}
 }
-@media(max-width:600px){.row{grid-template-columns:1fr;row-gap:8px}}
+@media(max-width:600px){.timeline .current h2{font-size:18px}.row{grid-template-columns:1fr;row-gap:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
