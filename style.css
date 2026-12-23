@@ -47,7 +47,16 @@ main{display:flex;flex-direction:column;min-width:0}
 /* hero: the name sits in a Figma-style selection frame, animated by hero.js */
 .home{grid-template-rows:var(--top) auto 1fr}
 .hero{grid-column:1/-1;padding:32px var(--pad) 96px}
-.avatar{display:block;margin:0 0 24px;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
+@property --spread{syntax:"<length>";inherits:true;initial-value:0px}
+.avatar{width:220px;height:182px;margin:0 0 24px;perspective:600px;--spread:0px;transition:--spread .8s cubic-bezier(.35,0,.3,1)}
+.avatar.on{--spread:340px}
+.face{position:relative;height:100%;transform-origin:50% 80%;transition:transform .35s cubic-bezier(.2,.7,.2,1);-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
+.face img{position:absolute;inset:0;display:block}
+.face .colour{-webkit-mask:radial-gradient(circle at var(--x,50%) var(--y,50%),#000 calc(var(--spread) - 50px),transparent var(--spread));mask:radial-gradient(circle at var(--x,50%) var(--y,50%),#000 calc(var(--spread) - 50px),transparent var(--spread))}
+.face .grey{-webkit-mask:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent calc(var(--spread) - 50px),#000 var(--spread));mask:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent calc(var(--spread) - 50px),#000 var(--spread))}
+@media(prefers-reduced-motion:no-preference){
+ .avatar.on .face{transform:translate(calc(var(--lean-x)*2px),calc(var(--lean-y)*2px)) rotateX(calc(var(--lean-y)*-4deg)) rotateY(calc(var(--lean-x)*5deg)) scale(1.04)}
+}
 .hello{font-size:24px;line-height:32px;white-space:nowrap}
 .name{position:relative;display:inline-block;margin-left:2px;padding:2px 10px}
 .frame{position:absolute;left:0;top:0;width:100%;height:100%;border:1px solid var(--blue);pointer-events:none}
