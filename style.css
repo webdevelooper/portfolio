@@ -13,9 +13,10 @@ strong{font-weight:500}
 
 /* frame: everything sits in an 840px container */
 .shell{position:relative;max-width:840px;min-height:100vh;margin:0 auto;display:grid;grid-template-columns:140px minmax(0,1fr);column-gap:40px;grid-template-rows:var(--top) 1fr}
-.top{grid-column:1/-1;display:flex;justify-content:space-between}
+.top{grid-column:1/-1;display:flex}
 .logo{display:flex;align-items:center;font-size:16px;line-height:24px;font-weight:500;letter-spacing:-.01em;text-decoration:none}
 .theme{display:flex;align-items:center;justify-content:center;width:44px;margin-right:-14px;background:none;border:0;color:var(--mute);cursor:pointer;transition:color .15s}
+.place{display:flex;align-items:center;gap:8px;margin:0 8px 0 auto;font-size:13px;line-height:20px;color:var(--mute);white-space:nowrap}
 .theme:hover{color:var(--ink)}
 .theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .theme .sun,.dark .theme .moon{display:none}
@@ -29,7 +30,6 @@ main{display:flex;flex-direction:column;min-width:0}
 .side nav a{position:relative;padding-left:12px;font-size:14px;line-height:20px;text-decoration:none;color:var(--mute);transition:color .15s}
 .side nav a:hover,.side nav a[aria-current]{color:var(--ink)}
 .side nav a[aria-current]::before{content:"";position:absolute;left:0;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--ink)}
-.side small{display:flex;justify-content:space-between;margin-top:32px;padding-left:12px;font-size:13px;line-height:20px;color:var(--mute)}
 .clock{font-variant-numeric:tabular-nums}
 
 /* national ornaments on both sides, placed by ornaments.js: grey at rest, coloured around the cursor */
@@ -126,7 +126,8 @@ main{display:flex;flex-direction:column;min-width:0}
  .ornaments{display:none}
  .top{position:sticky;top:0;z-index:20;display:flex;height:var(--top);background:var(--bg)}
  .logo{padding:0 20px}
- .theme{width:44px;margin:0 0 0 auto;color:var(--ink)}
+ .place{margin-right:0}
+ .theme{width:44px;margin:0;color:var(--ink)}
  .menu{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px;width:56px;padding:0 20px;background:none;border:0;cursor:pointer}
  .menu i{width:16px;height:1.5px;background:var(--ink);transition:transform .2s}
  .nav-open .menu i:first-child{transform:translateY(3.75px) rotate(45deg)}
@@ -136,7 +137,6 @@ main{display:flex;flex-direction:column;min-width:0}
  .nav-open .side{visibility:visible;opacity:1}
  .side nav{gap:4px}
  .side nav a{padding-left:20px;font-size:28px;line-height:52px;letter-spacing:-.03em}
- .side small{margin:0;padding:0}
  main{flex:1}
  .foot h2{font-size:28px;line-height:36px}
  .hero{padding-block:32px 80px}

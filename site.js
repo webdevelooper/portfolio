@@ -9,7 +9,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
   matchMedia("(min-width:881px)").addEventListener("change", function () { setMenu(false); });
 
-  // Local time in Łódź, next to the location in the sidebar.
+  // Local time in Łódź, next to the location in the header.
   var clock = document.querySelector(".clock");
   var format = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", hour: "2-digit", minute: "2-digit" });
   function tick() { clock.textContent = format.format(new Date()); }
