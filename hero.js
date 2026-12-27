@@ -1,4 +1,4 @@
-// Home hero: draws a Figma-style text frame, then types the name inside it.
+// Home hero: draws a Figma-style text frame, types the name inside it, then lets the frame go.
 // Loaded right after the heading so the finished name never flashes first.
 // Without scripts, or with reduced motion, the finished heading is shown.
 (function () {
@@ -25,7 +25,11 @@
     // Uneven rhythm, with a short pause at the space, so it reads as a person typing.
     if (n < full.length) return setTimeout(type, full[n] === " " ? 150 : 55 + Math.random() * 60, n + 1);
     name.classList.replace("typing", "typed");
-    setTimeout(function () { text.textContent = full; name.classList.remove("typed"); name.style.width = ""; }, 2400);
+    // The text is placed: the frame and caret fade, and the plain heading stays.
+    setTimeout(function () {
+      name.classList.replace("typed", "leaving");
+      setTimeout(function () { text.textContent = full; name.classList.remove("leaving"); name.style.width = ""; }, 300);
+    }, 700);
   }
   function start() { setTimeout(draw, 500); }
   if (!document.hidden) start();

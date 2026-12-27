@@ -44,7 +44,7 @@ main{display:flex;flex-direction:column;min-width:0}
 .ornament.near .colour{opacity:1}
 .dark .ornament .colour{filter:brightness(1.25)}
 
-/* hero: the name sits in a Figma-style selection frame, animated by hero.js */
+/* hero: hero.js types the name in a Figma-style frame that then disappears; headline.js runs the letter hover */
 .home{grid-template-rows:var(--top) auto 1fr}
 .hero{grid-column:1/-1;padding:32px var(--pad) 96px}
 @property --spread{syntax:"<length>";inherits:true;initial-value:0px}
@@ -57,9 +57,12 @@ main{display:flex;flex-direction:column;min-width:0}
 @media(prefers-reduced-motion:no-preference){
  .avatar.on .face{transform:translate(calc(var(--lean-x)*2px),calc(var(--lean-y)*2px)) rotateX(calc(var(--lean-y)*-4deg)) rotateY(calc(var(--lean-x)*5deg)) scale(1.04)}
 }
-.hello{font-size:24px;line-height:32px;white-space:nowrap}
-.name{position:relative;display:inline-block;margin-left:2px;padding:2px 10px}
-.frame{position:absolute;left:0;top:0;width:100%;height:100%;border:1px solid var(--blue);pointer-events:none}
+.hello{position:relative;width:max-content;font-size:32px;line-height:40px;white-space:nowrap;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.hello canvas{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none}
+.hello.live{color:transparent}
+.hello.live canvas{visibility:visible}
+.name{position:relative;display:inline-block;margin:-2px -5px;padding:2px 5px}
+.frame{position:absolute;left:0;top:0;width:100%;height:100%;border:1px solid var(--blue);pointer-events:none;visibility:hidden}
 .frame i{position:absolute;width:8px;height:8px;background:#fff;border:1px solid var(--blue)}
 .frame i:nth-child(odd){left:-4px}
 .frame i:nth-child(even){right:-4px}
@@ -67,12 +70,14 @@ main{display:flex;flex-direction:column;min-width:0}
 .frame i:nth-child(n+3){bottom:-4px}
 .hero p{margin-top:8px;font-size:16px;color:#636363;text-wrap:balance}
 .dark .hero p{color:var(--mute)}
-.waiting .frame{visibility:hidden}
+.drawing .frame,.typing .frame,.typed .frame,.leaving .frame{visibility:visible}
+.frame,.caret{transition:opacity .25s}
+.leaving .frame,.leaving .caret{opacity:0}
 .drawing .frame::after{content:"";position:absolute;right:-9px;bottom:-9px;width:17px;height:17px;background:linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat}
 .drawing .frame i{visibility:hidden}
 .rest{opacity:0}
-.caret{display:none;width:1px;height:26px;margin-right:-1px;vertical-align:-5px;background:var(--ink)}
-.typing .caret,.typed .caret{display:inline-block}
+.caret{display:none;width:1px;height:1.06em;margin-right:-1px;vertical-align:-.2em;background:var(--ink)}
+.typing .caret,.typed .caret,.leaving .caret{display:inline-block}
 .typed .caret{animation:blink 1s step-end infinite}
 @keyframes blink{50%{opacity:0}}
 
@@ -144,5 +149,6 @@ main{display:flex;flex-direction:column;min-width:0}
  .links{grid-template-columns:1fr}
 }
 @media(max-width:600px){.timeline .current h2{font-size:18px}.row{grid-template-columns:1fr;row-gap:8px}}
-@media(max-width:360px){.hello{font-size:21px}}
+@media(max-width:430px){.hello{font-size:28px;line-height:36px}}
+@media(max-width:360px){.hello{font-size:24px;line-height:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
